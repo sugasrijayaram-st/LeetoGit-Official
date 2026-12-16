@@ -1,0 +1,87 @@
+LEETOGIT 1.0.2-beta — PUBLIC BETA
+Solve. Sync. Grow.
+
+OFFICIAL LINKS
+Repository: https://github.com/sugasrijayaram-st/LeetoGit-Official
+GitHub App: https://github.com/apps/leetogit-sync
+Releases: https://github.com/sugasrijayaram-st/LeetoGit-Official/releases
+
+If the v1.0.2-beta release ZIP is listed on the Releases page,
+download LeetoGit-v1.0.2-beta.zip from GitHub Releases. Do not use the GitHub
+source-code archive as a substitute for the prepared release ZIP. No Node.js,
+Git or VS Code is required to install a release ZIP.
+
+PREPARE GITHUB ACCESS
+1. Create a dedicated test repository and initialize it with a README (choose
+   "Add a README file" when creating it). GitHub may return HTTP 409 when
+   refreshing counts for a completely empty repository that has no initial commit.
+2. Install the LeetoGit Sync GitHub App from the link above.
+3. On the installation page, choose "Only select repositories" and select only
+   your dedicated test repository.
+4. Read PRIVACY.md before connecting an account.
+
+INSTALL ON CHROME
+1. Download the release ZIP and extract it to a permanent
+   folder.
+2. Open chrome://extensions/ in Chrome 116 or later and enable Developer mode.
+3. Click Load unpacked and select the extracted folder containing manifest.json.
+4. Pin LeetoGit using Chrome's Extensions menu (optional).
+5. Open LeetoGit, connect your GitHub account using device authorization, and
+   select the repository authorized for the app.
+6. Open a LeetCode problem, submit an accepted test solution, and verify the
+   resulting files in the test repository.
+
+USING LEETOGIT
+- Finish active submissions or synchronization before switching repositories.
+  Concurrent uploads are not queued; retry a skipped submission manually using
+  Push and confirm the destination.
+- Confirmed page-health failures appear only in the toolbar. Save your code
+  before refreshing. LeetoGit may reload once when navigating between different
+  problems if safe; it does not reload after a submission or on the same problem.
+  Automatic navigation reloads cannot guarantee preservation of unsaved edits.
+- Versioned filenames OFF (default): maintain one solution per configured path.
+  Changes update it, with Git history preserving prior versions. ON saves
+  separate timestamped files; turning OFF does not delete previously created files.
+- Automatic synchronization may be paused; manual Push remains available.
+- Dashboard totals reflect verified repository problems. The calendar combines
+  local successful syncs with historical solution-file commits. Imported
+  timestamps use GitHub's committer date; calendar days use the user's local
+  timezone. Git commit dates are not acceptance dates. History covers up to
+  366 days and 500 commits per refresh, and may be marked partial when limits
+  are reached. Historical runtimes and submission outcomes are not invented.
+
+UPDATING (MANUAL)
+Updates are manual; this beta is not distributed through the Chrome Web Store.
+Finish active uploads. Download the new release ZIP, extract it, replace the
+files in the existing unpacked installation, and reload at chrome://extensions/.
+After saving your work, refresh open LeetCode tabs once. Keep the installation
+folder in place so Chrome can continue loading the extension.
+
+IMPORTANT
+This is a beta candidate, not a Chrome Web Store listing or production-certified
+build. Each tester must authorize their own GitHub account. Never share device
+codes or tokens. GitHub credentials are stored in restricted Chrome extension
+storage; LeetCode content scripts cannot access this credential storage or
+read credential values. The background worker performs authenticated GitHub
+requests.
+
+Use a dedicated test account and repository. Limiting the app installation to
+selected repositories restricts the app's repository access; do not assume it
+limits any other GitHub authorization you grant. Disconnecting locally does
+not revoke GitHub authorization; revoke it in GitHub's authorized applications
+or installed GitHub Apps settings. Independent security certification and
+long-term token renewal have not been verified. Report missed uploads, wrong
+destinations, or unexpected permission requests before important use.
+
+Live checks completed for the beta include public app installation using a
+second account, private-repository access, and a real accepted LeetCode Two Sum
+sync. Dashboard contribution activity, streaks, runtime and difficulty counts
+were checked, and authentication remained available after restarting Chrome.
+These checks do not constitute independent security certification or prove
+long-term token renewal.
+
+Project: https://github.com/sugasrijayaram-st/LeetoGit-Official
+GitHub App: https://github.com/apps/leetogit-sync
+Releases: https://github.com/sugasrijayaram-st/LeetoGit-Official/releases
+Privacy: PRIVACY.md
+License: MIT (see LICENSE)

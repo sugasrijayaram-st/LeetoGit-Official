@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "LeetoGit",
+  "description": "Solve. Sync. Grow. Automatically synchronize your accepted LeetCode solutions to GitHub.",
+  "homepage_url": "https://github.com/sugasrijayaram-st/LeetoGit-Official",
+  "version": "1.0.2",
+  "version_name": "1.0.2-beta",
+  "minimum_chrome_version": "116",
+  "author": "Raphael Heinz",
+  "action": {
+    "default_icon": {
+      "16": "assets/brand/icon-16.png",
+      "32": "assets/brand/icon-32.png",
+      "48": "assets/brand/icon-48.png",
+      "128": "assets/brand/icon-128.png"
+    },
+    "default_popup": "src/html/popup.html"
+  },
+  "icons": {
+    "16": "assets/brand/icon-16.png",
+    "32": "assets/brand/icon-32.png",
+    "48": "assets/brand/icon-48.png",
+    "128": "assets/brand/icon-128.png"
+  },
+  "background": {
+    "service_worker": "src/js/background.js"
+  },
+  "permissions": ["unlimitedStorage", "storage", "scripting"],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://api.github.com/*",
+    "https://leetcode.com/*",
+    "https://leetcode.cn/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*", "https://leetcode.cn/*"],
+      "js": ["src/js/interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://leetcode.com/*", "https://leetcode.cn/*"],
+      "js": ["src/js/navigation-guard.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://leetcode.com/*", "https://leetcode.cn/*"],
+      "js": [
+        "src/js/content-storage.js",
+        "src/js/workspace-activity.js",
+        "src/js/sync-client.js",
+        "src/js/leetcode.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src \u0027self\u0027; object-src \u0027self\u0027"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+release/
+playwright-report/
+test-results/
+coverage-data/
+coverage-reports/
+playwright/.cache/

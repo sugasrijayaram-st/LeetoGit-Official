@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeetoGit | Connect GitHub</title>
+    <link rel="stylesheet" href="../css/design-system.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+    <link href="../css/feedback.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="auth-shell">
+      <header class="auth-toolbar">
+        <a
+          id="auth-home"
+          class="auth-brand brand-home"
+          href="dashboard.html#overview"
+          aria-label="LeetoGit home - Overview"
+          title="Go to Overview"
+          ><img src="../../assets/brand/logo.svg" alt="" />LeetoGit</a
+        >
+        <button type="button" class="lg-theme" data-theme-toggle aria-label="Switch appearance">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </svg>
+        </button>
+      </header>
+      <main class="auth-main">
+        <section class="auth-card" aria-labelledby="auth-title">
+          <a
+            class="auth-logo-home brand-home"
+            href="dashboard.html#overview"
+            aria-label="Open Overview"
+            ><img class="auth-logo" src="../../assets/brand/logo.svg" alt="LeetoGit logo"
+          /></a>
+          <div class="auth-eyebrow">GITHUB CONNECTION</div>
+          <h1 id="auth-title">Connect your GitHub account</h1>
+          <p class="lg-muted">
+            Sync accepted LeetCode solutions to your selected GitHub repository.
+          </p>
+          <div id="status" role="status" aria-live="polite"></div>
+          <div class="feedback-instruction" id="auth-instructions">
+            <strong>Before connecting:</strong> Finish any active LeetoGit submission or upload.
+            Idle LeetCode tabs can stay open.
+          </div>
+          <div id="repository-selection" class="repository-field" hidden>
+            <h2>Choose your repository</h2>
+
+            <small id="authorized-account"></small>
+
+            <label for="repository-name">Authorized repositories</label>
+
+            <select id="repository-name" disabled>
+              <option value="">Select a repository</option>
+            </select>
+
+            <div id="auth-repository-status" role="status" aria-live="polite"></div>
+
+            <button id="refresh-auth-repositories" type="button">Refresh repositories</button>
+
+            <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">
+              Create GitHub repository &nearr;
+            </a>
+
+            <button id="confirm-repository" class="lg-primary" type="button" disabled>
+              Verify &amp; connect repository
+            </button>
+
+            <button id="cancel-repository-selection" type="button">Cancel connection</button>
+          </div>
+          <button
+            id="start-auth"
+            aria-describedby="auth-instructions status"
+            type="button"
+            class="lg-primary"
+          >
+            Connect GitHub
+          </button>
+          <div id="device-info" class="auth-device" hidden>
+            <h2 class="device-title">Authorize with GitHub</h2>
+
+            <p class="lg-muted">Copy your device code and enter it on GitHub.</p>
+
+            <div class="device-code-box">
+              <small>Your device code</small>
+              <h2 id="user-code"></h2>
+
+              <button id="copy-device-code" type="button" class="device-copy">Copy code</button>
+
+              <small id="copy-feedback" role="status" aria-live="polite"></small>
+            </div>
+
+            <a
+              id="verification-link"
+              class="lg-primary auth-action"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open GitHub to authorize &nearr;
+            </a>
+
+            <div class="authorization-expiry">
+              <span>Authorization window</span>
+              <strong id="authorization-countdown">03:00</strong>
+            </div>
+
+            <progress
+              id="authorization-progress"
+              max="180"
+              value="180"
+              aria-label="Authorization time remaining"
+            ></progress>
+
+            <button id="cancel-authorization" type="button" class="device-copy">
+              Cancel authorization
+            </button>
+            <div class="authorization-waiting">
+              <span class="authorization-spinner" aria-hidden="true"></span>
+              <span>Waiting for authorization...</span>
+            </div>
+
+            <p class="lg-muted">Keep this tab open until authorization is complete.</p>
+          </div>
+
+          <a id="continue-workspace" class="lg-primary auth-action" href="dashboard.html" hidden
+            >Open workspace &rarr;</a
+          >
+          <a
+            id="manage-github-access"
+            class="auth-secondary"
+            href="https://github.com/settings/installations"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Manage GitHub repository access &nearr;
+          </a>
+          <a class="auth-secondary" href="onboarding.html">Back to welcome</a>
+        </section>
+      </main>
+      <footer class="auth-foot">Solve. Sync. Grow.</footer>
+    </div>
+    <script src="../js/theme.js"></script>
+    <script src="../js/github-app-config.js"></script>
+    <script src="../js/feedback.js"></script>
+    <script src="../js/device-auth.js"></script>
+  </body>
+</html>

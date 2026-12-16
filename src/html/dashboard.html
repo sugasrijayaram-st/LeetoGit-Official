@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>LeetoGit — Workspace</title>
+    <link href="../css/dashboard.css" rel="stylesheet" />
+    <link href="../css/feedback.css" rel="stylesheet" />
+  </head>
+  <body>
+    <svg aria-hidden="true" height="0" style="position: absolute" width="0">
+      <defs>
+        <symbol id="logo" viewbox="0 0 100 100">
+          <rect fill="#0c1524" height="100" rx="23" width="100"></rect>
+          <rect fill="none" height="98" rx="22" stroke="#35445b" width="98" x="1" y="1"></rect>
+          <path
+            d="M35 22 13 50 35 78"
+            fill="none"
+            stroke="#f5c363"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="6"
+          ></path>
+          <path
+            d="M47 24V78M47 62Q78 62 78 29"
+            fill="none"
+            stroke="#f7f8fa"
+            stroke-linecap="round"
+            stroke-width="4.5"
+          ></path>
+          <g fill="#0c1524" stroke-width="3.5">
+            <circle cx="47" cy="22" r="6.5" stroke="#f7f8fa"></circle>
+            <circle cx="47" cy="79" r="6.5" stroke="#f7f8fa"></circle>
+            <circle cx="78" cy="29" r="6.5" stroke="#f5c363"></circle>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="window">
+      <div class="titlebar">
+        <div class="toolbar-left">
+          <div aria-hidden="true" class="traffic"><i></i><i></i><i></i></div>
+          <span class="toolbar-separator"></span><strong>LeetoGit</strong>
+        </div>
+        <div class="toolbar-title" id="toolbarTitle">Overview</div>
+        <div class="toolbar-right">
+          <span class="preview-label">Workspace</span
+          ><button
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+            class="theme-icon"
+            id="theme"
+            title="Switch to light mode"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                ></path>
+              </g>
+              <path class="moon" d="M20.5 14.4A9 9 0 0 1 9.6 3.5 9 9 0 1 0 20.5 14.4Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="shell">
+        <aside class="side">
+          <a
+            class="brand brand-home"
+            id="workspace-home"
+            href="#overview"
+            aria-label="LeetoGit home - Overview"
+            title="Go to Overview"
+            ><svg class="logo" aria-hidden="true"><use href="#logo"></use></svg>
+            <div><strong>LeetoGit</strong><br /><small>Solve. Sync. Grow.</small></div></a
+          >
+          <nav aria-label="Workspace navigation">
+            <div class="navlabel eyebrow">Workspace</div>
+            <button aria-current="page" class="nav" data-page="overview">
+              <span class="ico"
+                ><svg aria-hidden="true" viewbox="0 0 24 24">
+                  <rect height="18" rx="3" width="18" x="3" y="3"></rect>
+                  <path d="M3 9h18M10 9v12"></path></svg
+              ></span>
+              Overview</button
+            ><button class="nav" data-page="activity">
+              <span class="ico"
+                ><svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path d="M3 12h4l3-6 4 12 3-6h4"></path></svg
+              ></span>
+              Sync activity</button
+            ><button class="nav" data-page="analytics">
+              <span class="ico"
+                ><svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path d="M4 19V5M4 19h16M9 15v-4m5 4V7m5 8V4"></path></svg
+              ></span>
+              Analytics</button
+            ><button class="nav" data-page="repos">
+              <span class="ico"
+                ><svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path
+                    d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+                  ></path>
+                  <path d="M8 12h8m-8 4h5"></path></svg
+              ></span>
+              Repositories</button
+            ><button class="nav" data-page="settings">
+              <span class="ico"
+                ><svg aria-hidden="true" viewbox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"
+                  ></path>
+                  <circle cx="12" cy="12" r="7"></circle></svg
+              ></span>
+              Settings
+            </button>
+          </nav>
+          <div class="sidefoot">
+            <span class="status" id="side-status">Checking connection…</span><br /><small
+              >Open-source developer tools</small
+            >
+          </div>
+        </aside>
+        <main class="main">
+          <section class="page active" id="overview">
+            <div class="heading">
+              <div>
+                <h1>Overview</h1>
+                <p class="muted">Your solutions and daily coding activity.</p>
+              </div>
+              <button data-go="repos">Manage repository</button>
+            </div>
+            <div class="stack">
+              <div class="connection-strip">
+                <div class="connection-icon">
+                  <svg class="logo"><use href="#logo"></use></svg>
+                </div>
+                <div class="connection-text">
+                  <strong data-repo="">—</strong
+                  ><small id="connection-status">Checking connection…</small>
+                </div>
+                <button class="plain" data-go="activity">Sync activity ›</button>
+              </div>
+              <div class="cols">
+                <div class="card metric">
+                  <small>Problems solved</small><strong id="p_solved">—</strong
+                  ><small>Verified repository problems</small>
+                </div>
+                <div class="card metric">
+                  <small>Repository</small><strong id="repo-count">—</strong
+                  ><small data-repo="">—</small>
+                </div>
+                <div class="card metric">
+                  <small>Last result</small><strong id="last-result">—</strong
+                  ><small id="last-description">No recorded activity</small>
+                </div>
+              </div>
+              <div class="row between">
+                <small id="registry-status" role="status">Checking repository…</small>
+                <div class="row">
+                  <button id="retry-history" type="button">Retry GitHub history</button
+                  ><button id="refresh-counts">Refresh counts</button>
+                </div>
+              </div>
+              <div class="card heatmap compact" id="overviewHeat"></div>
+              <div class="two">
+                <div class="card">
+                  <div class="row between">
+                    <h3>Recent activity</h3>
+                    <button class="plain" data-go="activity">View all →</button>
+                  </div>
+                  <div class="line"></div>
+                  <div class="stack" id="recent-activity"></div>
+                </div>
+                <div class="card">
+                  <h3>Difficulty breakdown</h3>
+                  <div class="line"></div>
+                  <div class="row between">
+                    <small>Easy</small><strong class="green" id="p_solved_easy">—</strong>
+                  </div>
+                  <div class="bar"><i id="easy-bar"></i></div>
+                  <div class="row between">
+                    <small>Medium</small><strong class="gold" id="p_solved_medium">—</strong>
+                  </div>
+                  <div class="bar"><i class="medium-bar" id="medium-bar"></i></div>
+                  <div class="row between">
+                    <small>Hard</small><strong class="red" id="p_solved_hard">—</strong>
+                  </div>
+                  <div class="bar"><i class="hard-bar" id="hard-bar"></i></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="page" id="activity">
+            <div class="heading">
+              <div>
+                <h1>Sync activity</h1>
+                <p class="muted">
+                  See locally recorded submission outcomes and repository commit activity.
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="row between">
+                <h3>Problem activity history</h3>
+                <select aria-label="Filter by status" class="field" id="filter" style="width: auto">
+                  <option value="all">All statuses</option>
+                  <option value="synced">Synced locally</option>
+                  <option value="repository">GitHub activity</option>
+                  <option value="failed">Failed</option>
+                  <option value="other">Other outcomes</option>
+                </select>
+              </div>
+              <div class="tablewrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Problem</th>
+                      <th>Language</th>
+                      <th>Runtime</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="activity-body"></tbody>
+                </table>
+              </div>
+              <p class="muted" id="activity-note">
+                GitHub activity is imported from solution-file commits. Submission outcomes and
+                runtime are recorded locally. <span data-history-status></span>
+              </p>
+            </div>
+          </section>
+          <section class="page" id="analytics">
+            <div class="heading">
+              <div>
+                <h1>Analytics</h1>
+                <p class="muted">Understand your coding activity over time.</p>
+              </div>
+            </div>
+            <div class="cols">
+              <div class="card metric">
+                <small>Easy</small><strong class="green" data-count="easy">—</strong>
+              </div>
+              <div class="card metric">
+                <small>Medium</small><strong class="gold" data-count="medium">—</strong>
+              </div>
+              <div class="card metric">
+                <small>Hard</small><strong class="red" data-count="hard">—</strong>
+              </div>
+            </div>
+            <div class="card heatmap" id="analyticsHeat" style="margin-top: 16px"></div>
+            <div class="two" style="margin-top: 16px">
+              <div class="card">
+                <h3>Problem activity · last 7 days</h3>
+                <div class="chart" id="weekly-chart"></div>
+              </div>
+              <div class="card">
+                <h3>Language breakdown</h3>
+                <div class="line"></div>
+                <div class="stack" id="language-breakdown"></div>
+                <small>Local successful synchronization events only.</small>
+              </div>
+            </div>
+          </section>
+          <section class="page" id="repos">
+            <div class="heading">
+              <div>
+                <h1>Repository settings</h1>
+                <p class="muted">Manage where your solutions live.</p>
+              </div>
+              <button id="reconnect-github" type="button">Reconnect GitHub</button>
+            </div>
+            <div class="card stack">
+              <div class="row between">
+                <div>
+                  <h2 data-repo="">—</h2>
+                  <small id="repo-meta">No verified branch</small>
+                </div>
+                <span class="status" id="repo-status">Not verified</span>
+              </div>
+              <div class="line"></div>
+              <div class="row between">
+                <div>
+                  <h3>Repository access</h3>
+                  <small>Verified statistics reflect readable repository files.</small>
+                </div>
+                <a hidden="" id="repo-link" rel="noopener noreferrer" target="_blank"
+                  >Open GitHub ↗</a
+                >
+              </div>
+              <div class="notice">
+                Switching changes the destination for future uploads only. Existing GitHub files and
+                recorded activity stay with their original repository.
+              </div>
+              <div class="card stack">
+                <h3>GitHub connection management</h3>
+
+                <small id="connected-account">Checking connection...</small>
+
+                <small id="connection-repository-visibility">
+                  Repository visibility: Not verified
+                </small>
+
+                <small id="connection-default-branch"> Default branch: Not verified </small>
+
+                <button id="refresh-connection" type="button">Refresh connection</button>
+
+                <div id="connection-verification-status" role="status" aria-live="polite">
+                  Connection will be checked automatically when you open this page.
+                </div>
+
+                <a
+                  class="button-link"
+                  href="https://github.com/settings/installations"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Manage repository access &nearr;
+                </a>
+
+                <a
+                  class="button-link"
+                  href="https://github.com/settings/apps/authorizations"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Manage GitHub authorization &nearr;
+                </a>
+
+                <button id="disconnect-github" class="disconnect-button" type="button">
+                  Disconnect GitHub
+                </button>
+
+                <small>
+                  Disconnecting preserves your GitHub files, preferences and recorded activity.
+                </small>
+
+                <p id="connection-action-status" role="status" aria-live="polite"></p>
+              </div>
+              <form id="switch-form" class="switch-form stack">
+                <div>
+                  <h3>Change sync destination</h3>
+                  <div class="stack">
+                    <button id="refresh-repositories" type="button">
+                      Refresh authorized repositories
+                    </button>
+
+                    <label class="fieldlabel" for="authorized-repositories">
+                      Authorized repositories
+                    </label>
+
+                    <select id="authorized-repositories" class="field" disabled>
+                      <option value="">Repositories not loaded</option>
+                    </select>
+
+                    <div id="repository-list-status" role="status" aria-live="polite"></div>
+
+                    <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">
+                      Create new repository &nearr;
+                    </a>
+                  </div>
+                  <label class="fieldlabel" for="new-repository">GitHub repository</label
+                  ><input
+                    class="field mono"
+                    id="new-repository"
+                    placeholder="owner/repository"
+                    maxlength="150"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                    list="recent-repositories"
+                  /><datalist id="recent-repositories"></datalist
+                  ><small
+                    >Enter an existing repository that your connected GitHub account and app can
+                    access.</small
+                  >
+                </div>
+                <div class="feedback-instruction" id="switch-instructions">
+                  <strong>Before switching:</strong> Finish any active submission or upload. You can
+                  keep idle LeetCode tabs open.
+                </div>
+                <p id="switch-status" role="status" aria-live="polite"></p>
+                <div class="row">
+                  <button
+                    class="primary"
+                    id="switch-repository"
+                    type="submit"
+                    aria-describedby="switch-instructions switch-status"
+                  >
+                    Verify &amp; switch repository
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+          <section class="page" id="settings">
+            <div class="heading">
+              <div>
+                <h1>Settings</h1>
+                <p class="muted">Make LeetoGit work the way you do.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Appearance</h3>
+              <div class="option row between">
+                <div>
+                  <strong>Theme</strong><br /><small>Shared with the extension popup.</small>
+                </div>
+                <button id="themeSelect">Switch appearance</button>
+              </div>
+              <div class="option row between">
+                <div>
+                  <strong>Reduce motion</strong><br /><small
+                    >Keep decorative transitions minimal.</small
+                  >
+                </div>
+                <input
+                  aria-label="Reduce motion"
+                  class="toggle"
+                  data-pref="leetogit_reduce_motion"
+                  type="checkbox"
+                />
+              </div>
+              <h3 style="margin-top: 20px">Synchronization</h3>
+              <div class="option row between">
+                <div>
+                  <strong>Automatic synchronization</strong><br />
+                  <small
+                    >Automatically upload accepted solutions. Manual push remains available when
+                    paused.</small
+                  >
+                </div>
+                <input
+                  aria-label="Automatic synchronization"
+                  class="toggle"
+                  data-pref="leetogit_sync_enabled"
+                  type="checkbox"
+                />
+              </div>
+              <div class="option row between">
+                <div>
+                  <strong>Difficulty folders</strong><br /><small
+                    >Organize solutions by difficulty.</small
+                  >
+                </div>
+                <input
+                  aria-label="Difficulty folders"
+                  class="toggle"
+                  data-pref="useDifficultyFolder"
+                  type="checkbox"
+                />
+              </div>
+              <div class="option row between">
+                <div>
+                  <strong>Language folders</strong><br /><small
+                    >Organize solutions by language.</small
+                  >
+                </div>
+                <input
+                  aria-label="Language folders"
+                  class="toggle"
+                  data-pref="useLanguageFolder"
+                  type="checkbox"
+                />
+              </div>
+              <div class="option row between">
+                <div>
+                  <strong>Versioned filenames</strong><br /><small
+                    >Off: update one file using Git history. On: save separate timestamped
+                    files.</small
+                  >
+                </div>
+                <input
+                  aria-label="Versioned filenames"
+                  class="toggle"
+                  data-pref="useTimestampFilename"
+                  type="checkbox"
+                />
+              </div>
+              <div class="option row between">
+                <div>
+                  <strong>Solution posts</strong><br /><small
+                    >Automatically save published solution posts.</small
+                  >
+                </div>
+                <input
+                  aria-label="Solution posts"
+                  class="toggle"
+                  data-pref="autoCommitSolutionPost"
+                  type="checkbox"
+                />
+              </div>
+              <label class="fieldlabel" for="commit">Commit message template</label
+              ><input class="field mono" id="commit" placeholder="Time: {time}, Space: {space}" />
+              <div class="row" style="margin-top: 12px">
+                <button class="primary" id="save-commit">Save template</button
+                ><button id="reset-commit">Reset</button>
+              </div>
+              <div class="preference-reset">
+                <button id="reset-preferences" type="button">Reset to defaults</button>
+                <small>Restores preferences without deleting your connection or history.</small>
+                <p id="reset-preferences-status" role="status" aria-live="polite"></p>
+              </div>
+              <p class="muted" id="settings-status" role="status"></p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <footer class="foot">LeetoGit · Solve. Sync. Grow.</footer>
+    <script src="../js/date-utils.js"></script>
+    <script src="../js/registry-view.js"></script>
+    <script src="../js/feedback.js"></script>
+    <script src="../js/preferences.js"></script>
+    <script src="../js/repository-history.js"></script>
+    <script src="../js/dashboard.js"></script>
+  </body>
+</html>

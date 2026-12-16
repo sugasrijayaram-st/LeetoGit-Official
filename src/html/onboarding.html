@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to LeetoGit</title>
+    <link rel="stylesheet" href="../css/design-system.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+  </head>
+  <body>
+    <div class="auth-shell">
+      <header class="auth-toolbar">
+        <a
+          id="auth-home"
+          class="auth-brand brand-home"
+          href="dashboard.html#overview"
+          aria-label="LeetoGit home - Overview"
+          title="Go to Overview"
+        >
+          <img src="../../assets/brand/logo.svg" alt="" />
+          LeetoGit
+        </a>
+        <button type="button" class="lg-theme" data-theme-toggle aria-label="Switch appearance">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="auth-main">
+        <section class="auth-card onboarding-card">
+          <a
+            class="auth-logo-home brand-home"
+            href="dashboard.html#overview"
+            aria-label="Open Overview"
+            ><img class="auth-logo" src="../../assets/brand/logo.svg" alt="LeetoGit"
+          /></a>
+
+          <div class="auth-eyebrow">WELCOME TO LEETOGIT</div>
+          <h1>Solve. Sync. Grow.</h1>
+
+          <p class="lg-muted">Build a record of your coding journey without leaving your flow.</p>
+
+          <ol class="onboarding-steps">
+            <li>
+              <span class="step-number">01</span>
+              <div>
+                <strong>Connect GitHub</strong><small>Complete device authorization.</small>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <div>
+                <strong>Choose a repository</strong
+                ><small>Select an authorized writable repository.</small>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <div>
+                <strong>Solve and synchronize</strong>
+                <small>Save accepted solutions automatically.</small>
+              </div>
+            </li>
+          </ol>
+
+          <a class="lg-primary auth-action" href="device-auth.html">Get started &rarr;</a>
+
+          <a class="auth-secondary" href="dashboard.html">Open workspace</a>
+        </section>
+      </main>
+
+      <footer class="auth-foot">Your code. Your GitHub repository.</footer>
+    </div>
+
+    <script src="../js/theme.js"></script>
+  </body>
+</html>

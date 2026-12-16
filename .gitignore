@@ -1,0 +1,42 @@
+.env
+build/*
+node_modules
+.vscode
+**/.DS_Store
+release/*
+
+# Playwright artifacts
+/playwright-report/
+/test-results/
+/playwright/.cache/
+
+# Code coverage artifacts
+/coverage-data/
+/coverage-reports/
+
+
+# Local credentials and private keys
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+credentials.json
+credentials.local.json
+secrets.json
+/secrets/
+/credentials/
+
+# Local browser profiles
+/browser-profile/
+/chrome-profile/
+/playwright/.auth/
+
+# Local logs and temporary files
+*.log
+*.tmp
+npm-debug.log*
+/dist/

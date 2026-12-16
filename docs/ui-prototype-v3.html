@@ -1,0 +1,2228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LeetoGit — Workspace</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b111c;
+        --panel: #111b29;
+        --raised: #172130;
+        --line: #293648;
+        --ink: #f7f8fa;
+        --muted: #a3afc0;
+        --gold: #f5c363;
+        --green: #36c99b;
+        --red: #f28c90;
+        --shadow: 0 24px 80px #0005;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      body.light {
+        color-scheme: light;
+        --bg: #eef1f5;
+        --panel: #fff;
+        --raised: #f5f7fa;
+        --line: #dbe1e8;
+        --ink: #172130;
+        --muted: #536174;
+        --gold: #855b12;
+        --green: #087653;
+        --red: #b42335;
+        --shadow: 0 24px 80px #23334a12;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      a,
+      input,
+      select {
+        outline-offset: 4px;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--gold);
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+        border: 1px solid var(--line);
+        background: var(--raised);
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      button:hover {
+        border-color: var(--muted);
+      }
+      button.primary {
+        background: #f5c363;
+        color: #172130;
+        border-color: #f5c363;
+      }
+      button.plain {
+        background: transparent;
+        border-color: transparent;
+      }
+      button[aria-pressed='true'] {
+        background: var(--raised);
+        color: var(--gold);
+      }
+      a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 34px;
+        letter-spacing: -1.4px;
+        line-height: 1.15;
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.4px;
+      }
+      h3 {
+        font-size: 14px;
+        font-weight: 650;
+      }
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .green {
+        color: var(--green);
+      }
+      .gold {
+        color: var(--gold);
+      }
+      .red {
+        color: var(--red);
+      }
+      .mono {
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      .top {
+        max-width: 1440px;
+        margin: auto;
+        padding: 24px 36px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .top strong {
+        font-size: 15px;
+      }
+      .top .tools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .window {
+        max-width: 1370px;
+        margin: 0 auto 28px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        min-height: 740px;
+      }
+      .titlebar {
+        height: 42px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        background: var(--raised);
+      }
+      .traffic {
+        display: flex;
+        gap: 7px;
+      }
+      .traffic i {
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        display: block;
+      }
+      .traffic i:nth-child(1) {
+        background: #ff6059;
+      }
+      .traffic i:nth-child(2) {
+        background: #f5bd4f;
+      }
+      .traffic i:nth-child(3) {
+        background: #35c84c;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 224px minmax(0, 1fr);
+        min-height: 700px;
+      }
+      .side {
+        padding: 24px 13px 16px;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--line);
+        background: var(--raised);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 0 10px 28px;
+      }
+      .brand strong {
+        font-size: 19px;
+        letter-spacing: -0.6px;
+      }
+      .logo {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+      }
+      .navlabel {
+        padding: 0 10px 7px;
+        margin-top: 16px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-align: left;
+        width: 100%;
+        background: none;
+        border: 1px solid transparent;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        padding: 9px 10px;
+        margin-bottom: 3px;
+      }
+      .nav[aria-current='page'] {
+        background: var(--panel);
+        border-color: var(--line);
+        color: var(--ink);
+        box-shadow: 0 2px 5px #0001;
+      }
+      .nav[aria-current='page'] .ico {
+        color: var(--gold);
+      }
+      .ico {
+        width: 20px;
+        text-align: center;
+        font-size: 16px;
+      }
+      .sidefoot {
+        margin-top: auto;
+        padding: 18px 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      .main {
+        padding: 35px 42px 40px;
+        min-width: 0;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        align-items: center;
+        margin-bottom: 28px;
+      }
+      .heading p {
+        margin-top: 8px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .inset {
+        background: var(--raised);
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .stack {
+        display: grid;
+        gap: 14px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 16px;
+      }
+      .metric strong {
+        display: block;
+        font-size: 34px;
+        line-height: 1.25;
+        letter-spacing: -1px;
+        margin: 7px 0;
+      }
+      .line {
+        border-top: 1px solid var(--line);
+        margin: 17px 0;
+      }
+      .status {
+        font-size: 12px;
+        display: inline-flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        display: inline-block;
+      }
+      .hero {
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        align-items: center;
+        gap: 20px;
+        background: var(--raised);
+        overflow: hidden;
+      }
+      .hero h2 {
+        font-size: 25px;
+        line-height: 1.25;
+        margin: 9px 0;
+      }
+      .hero p {
+        max-width: 400px;
+      }
+      .art {
+        min-height: 160px;
+        display: grid;
+        place-items: center;
+        perspective: 700px;
+      }
+      .art svg {
+        width: 100%;
+        max-width: 240px;
+        filter: drop-shadow(0 18px 20px #0004);
+        transform: rotateX(8deg) rotateY(-12deg);
+      }
+      .bar {
+        height: 8px;
+        border-radius: 10px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 10px;
+        background: var(--green);
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .table th {
+        text-align: left;
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .table td,
+      .table th {
+        padding: 13px 9px;
+        border-bottom: 1px solid var(--line);
+      }
+      .table tr:last-child td {
+        border-bottom: 0;
+      }
+      .tablewrap {
+        overflow: auto;
+      }
+      .center {
+        max-width: 470px;
+        margin: 32px auto;
+        text-align: center;
+      }
+      .center p {
+        margin: 12px 0 20px;
+      }
+      .center .logo {
+        width: 72px;
+        height: 72px;
+      }
+      .center .primary {
+        width: 100%;
+      }
+      .code {
+        letter-spacing: 6px;
+        font-size: 27px;
+        padding: 16px;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .field {
+        width: 100%;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 11px;
+        color: var(--ink);
+      }
+      .fieldlabel {
+        display: block;
+        font-size: 12px;
+        margin: 14px 0 5px;
+      }
+      .option {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .option:last-child {
+        border: 0;
+      }
+      .toggle {
+        appearance: none;
+        width: 36px;
+        height: 21px;
+        border-radius: 20px;
+        background: var(--line);
+        position: relative;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .toggle:before {
+        content: '';
+        width: 15px;
+        height: 15px;
+        position: absolute;
+        left: 3px;
+        top: 3px;
+        background: #fff;
+        border-radius: 50%;
+      }
+      .toggle:checked {
+        background: #aa7c2a;
+      }
+      .toggle:checked:before {
+        left: 18px;
+      }
+      .popup {
+        width: 100%;
+        max-width: 356px;
+        margin: 18px auto;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        padding: 19px;
+      }
+      .popup .brand {
+        padding: 0;
+      }
+      .popup .cols {
+        gap: 8px;
+      }
+      .popup .metric {
+        padding: 12px;
+      }
+      .popup .metric strong {
+        font-size: 23px;
+      }
+      .popup .primary {
+        width: 100%;
+      }
+      .chart {
+        height: 180px;
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 8px;
+      }
+      .chart div {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        height: 100%;
+        gap: 8px;
+      }
+      .chart i {
+        width: 65%;
+        min-height: 3px;
+        border-radius: 5px 5px 0 0;
+        background: var(--gold);
+      }
+      .chart small {
+        font-size: 10px;
+      }
+      .notice {
+        padding: 12px 15px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--raised);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .editor {
+        background: #0b111c;
+        color: #dce5f0;
+        padding: 25px;
+        border-radius: 10px;
+        overflow: auto;
+        font:
+          13px/1.9 ui-monospace,
+          Consolas,
+          monospace;
+        min-height: 190px;
+      }
+      .badge {
+        font-size: 12px;
+        color: var(--green);
+        padding: 5px 9px;
+        border: 1px solid #36c99b55;
+        border-radius: 7px;
+      }
+      .foot {
+        text-align: center;
+        padding: 0 15px 24px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (min-width: 1450px) {
+        .window {
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+      @media (max-width: 1400px) {
+        .window {
+          margin-left: 24px;
+          margin-right: 24px;
+        }
+      }
+      @media (max-width: 800px) {
+        .top {
+          padding: 16px;
+          flex-wrap: wrap;
+        }
+        .window {
+          margin: 0 10px 15px;
+        }
+        .shell {
+          display: block;
+        }
+        .side {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding: 12px;
+          display: block;
+        }
+        .side .brand,
+        .sidefoot,
+        .navlabel {
+          display: none;
+        }
+        .side nav {
+          display: flex;
+          overflow: auto;
+          gap: 4px;
+        }
+        .nav {
+          width: auto;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .main {
+          padding: 23px 16px;
+        }
+        .two,
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .art {
+          display: none;
+        }
+        .heading {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        h1 {
+          font-size: 27px;
+        }
+        .cols {
+          gap: 8px;
+        }
+        .card {
+          padding: 14px;
+        }
+        .metric strong {
+          font-size: 25px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        button {
+          transition:
+            background 0.15s,
+            border-color 0.15s;
+        }
+      }
+
+      /* Quiet, accessible appearance controls and contribution calendar. */
+      .theme-icon {
+        width: 36px;
+        height: 36px;
+        display: inline-grid;
+        place-items: center;
+        padding: 0;
+        border-radius: 50%;
+        color: var(--gold);
+        flex-shrink: 0;
+      }
+      .theme-icon svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .theme-icon .sun,
+      .light .theme-icon .moon {
+        display: none;
+      }
+      .light .theme-icon .sun {
+        display: block;
+      }
+      .heatmap {
+        --cell: 15px;
+        --gap: 4px;
+        --level0: #293648;
+        --level1: #a3e2b7;
+        --level2: #60c785;
+        --level3: #299857;
+        --level4: #17683b;
+      }
+      .light .heatmap {
+        --level0: #e4e9e7;
+        --level1: #bde8c9;
+        --level2: #79cb91;
+        --level3: #359c5a;
+        --level4: #17683b;
+      }
+      .heat-scroll {
+        overflow-x: auto;
+        padding: 6px 3px 8px;
+        scrollbar-width: thin;
+      }
+      .heat-layout {
+        display: grid;
+        grid-template-columns: 32px max-content;
+        gap: 8px;
+        width: max-content;
+        min-width: 100%;
+      }
+      .heat-weekdays {
+        display: grid;
+        grid-template-rows: 18px repeat(7, var(--cell));
+        gap: var(--gap);
+        font-size: 10px;
+        color: var(--muted);
+        align-items: center;
+      }
+      .heat-main {
+        display: grid;
+        gap: var(--gap);
+      }
+      .heat-months {
+        display: grid;
+        grid-auto-columns: var(--cell);
+        grid-auto-flow: column;
+        gap: var(--gap);
+        height: 18px;
+        color: var(--muted);
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .heat-cells {
+        display: grid;
+        grid-template-rows: repeat(7, var(--cell));
+        grid-auto-columns: var(--cell);
+        grid-auto-flow: column;
+        gap: var(--gap);
+      }
+      .heat-cell,
+      .heat-key {
+        width: var(--cell);
+        height: var(--cell);
+        border-radius: 3px;
+        border: 1px solid #8882;
+        background: var(--level0);
+        padding: 0;
+      }
+      .heat-cell[data-level='1'],
+      .heat-key[data-level='1'] {
+        background: var(--level1);
+      }
+      .heat-cell[data-level='2'],
+      .heat-key[data-level='2'] {
+        background: var(--level2);
+      }
+      .heat-cell[data-level='3'],
+      .heat-key[data-level='3'] {
+        background: var(--level3);
+      }
+      .heat-cell[data-level='4'],
+      .heat-key[data-level='4'] {
+        background: var(--level4);
+      }
+      .heat-cell[aria-pressed='true'] {
+        background: var(--level0);
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .heat-cell[aria-pressed='true'][data-level='1'] {
+        background: var(--level1);
+      }
+      .heat-cell[aria-pressed='true'][data-level='2'] {
+        background: var(--level2);
+      }
+      .heat-cell[aria-pressed='true'][data-level='3'] {
+        background: var(--level3);
+      }
+      .heat-cell[aria-pressed='true'][data-level='4'] {
+        background: var(--level4);
+      }
+      .heat-cell:focus-visible {
+        outline-offset: 2px;
+      }
+      .heat-cell.future {
+        visibility: hidden;
+      }
+      .heat-legend {
+        justify-content: flex-end;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .heat-summary {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 14px 0 8px;
+      }
+      .heat-summary strong {
+        font-size: 17px;
+        display: block;
+        line-height: 1.3;
+      }
+      .heat-detail {
+        min-height: 66px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .heat-detail p {
+        margin-top: 6px;
+      }
+      .heat-detail .row {
+        flex-wrap: wrap;
+      }
+      .heat-detail a {
+        font-size: 12px;
+      }
+      .popup .theme-icon {
+        width: 32px;
+        height: 32px;
+      }
+      .popup .brand {
+        gap: 8px;
+      }
+      .popup .brand strong {
+        font-size: 18px;
+      }
+      .popup-total {
+        font-size: 13px;
+      }
+      .heatmap .heading-small {
+        flex-wrap: wrap;
+      }
+      .heatmap.compact {
+        --cell: 15px;
+        --gap: 4px;
+      }
+      .heatmap:not(.compact) {
+        --cell: 13px;
+        --gap: 3px;
+      }
+      @media (max-width: 500px) {
+        .heat-summary {
+          gap: 12px;
+        }
+        .heatmap {
+          padding: 14px;
+        }
+        .top .tools {
+          gap: 8px;
+        }
+        .heat-detail .row {
+          align-items: flex-start;
+        }
+      }
+
+      /* macOS-inspired workspace: unified toolbar, source-list sidebar, restrained material depth. */
+      :root {
+        --bg: #111318;
+        --panel: #1d2026;
+        --raised: #272b33;
+        --line: #ffffff13;
+        --ink: #f4f4f5;
+        --muted: #a5a9b4;
+        --gold: #f5c363;
+        --green: #56cc9c;
+        --red: #ff8b91;
+        --shadow: 0 32px 90px #0005;
+        --sidebar: #23272e;
+        --hover: #ffffff0b;
+        --selection: #ffffff12;
+        --canvas: #191c22;
+        --toolbar: #242830;
+        --control: #30353e;
+      }
+      body.light {
+        --bg: #e6e8eb;
+        --panel: #fff;
+        --raised: #f0f1f3;
+        --line: #1b26331a;
+        --ink: #20242b;
+        --muted: #626a76;
+        --gold: #89601b;
+        --green: #14764e;
+        --red: #ad3442;
+        --sidebar: #eceef1;
+        --hover: #20252b08;
+        --selection: #20252b0e;
+        --canvas: #f8f9fa;
+        --toolbar: #f2f3f5;
+        --control: #e5e7eb;
+        --shadow: 0 24px 70px #293b4a1c;
+      }
+      body {
+        font:
+          14px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+        letter-spacing: -0.13px;
+        background: var(--bg);
+        padding: 24px 22px 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        font-weight: 550;
+        background: var(--control);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 7px 12px;
+        box-shadow: 0 1px 1px #0001;
+      }
+      button:hover {
+        background: var(--selection);
+        border-color: var(--line);
+      }
+      button.primary {
+        background: #f5c363;
+        border-color: #f5c363;
+        color: #272016;
+        box-shadow:
+          inset 0 1px 0 #fff6,
+          0 2px 4px #0001;
+      }
+      button.primary:hover {
+        background: #f9d18a;
+      }
+      button.plain {
+        box-shadow: none;
+        background: transparent;
+      }
+      .window {
+        max-width: 1250px;
+        margin: 0 auto 16px;
+        min-height: 0;
+        border-radius: 15px;
+        background: var(--canvas);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .titlebar {
+        height: 54px;
+        background: var(--toolbar);
+        padding: 0 17px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 12px;
+        position: relative;
+      }
+      .toolbar-left,
+      .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .toolbar-right {
+        justify-content: flex-end;
+      }
+      .toolbar-left strong {
+        font-size: 13px;
+        letter-spacing: -0.2px;
+      }
+      .toolbar-title {
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .toolbar-separator {
+        height: 21px;
+        width: 1px;
+        background: var(--line);
+      }
+      .traffic {
+        gap: 7px;
+      }
+      .traffic i {
+        width: 11px;
+        height: 11px;
+        box-shadow: inset 0 0 0 1px #0002;
+      }
+      .preview-label {
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .theme-icon {
+        width: 31px;
+        height: 31px;
+        background: var(--control);
+        box-shadow: inset 0 1px 0 #fff1;
+        color: var(--gold);
+      }
+      .theme-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+      .shell {
+        grid-template-columns: 220px minmax(0, 1fr);
+        min-height: 760px;
+      }
+      .side {
+        background: var(--sidebar);
+        padding: 20px 11px 16px;
+      }
+      .brand {
+        padding: 0 9px 20px;
+        gap: 10px;
+      }
+      .brand .logo {
+        width: 36px;
+        height: 36px;
+        filter: drop-shadow(0 3px 5px #0002);
+      }
+      .brand strong {
+        font-size: 17px;
+        letter-spacing: -0.45px;
+      }
+      .brand small {
+        font-size: 11px;
+      }
+      .navlabel {
+        font-size: 10px;
+        text-transform: none;
+        letter-spacing: 0.15px;
+        font-weight: 650;
+        padding: 0 10px 5px;
+        margin-top: 15px;
+      }
+      .nav {
+        border: none !important;
+        border-radius: 7px;
+        box-shadow: none !important;
+        margin: 1px 0;
+        padding: 7px 10px;
+        font-size: 13px;
+        color: var(--ink);
+        gap: 9px;
+      }
+      .nav .ico {
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+      }
+      .ico svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .nav:hover {
+        background: var(--hover);
+      }
+      .nav[aria-current='page'] {
+        background: var(--selection);
+        color: var(--ink);
+        font-weight: 650;
+      }
+      .nav[aria-current='page'] .ico {
+        color: var(--gold);
+      }
+      .sidefoot {
+        font-size: 11px;
+      }
+      .main {
+        padding: 29px 32px 35px;
+        background: var(--canvas);
+      }
+      h1 {
+        font-size: 29px;
+        letter-spacing: -0.9px;
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.5px;
+      }
+      h3 {
+        font-size: 14px;
+        letter-spacing: -0.15px;
+      }
+      .eyebrow:empty {
+        display: none;
+      }
+      .heading {
+        margin-bottom: 22px;
+      }
+      .heading p {
+        margin-top: 5px;
+        font-size: 13px;
+      }
+      .heading .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.35px;
+        text-transform: none;
+        margin-bottom: 5px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+        background: var(--panel);
+        box-shadow: 0 1px 2px #00000008;
+      }
+      .stack {
+        gap: 14px;
+      }
+      .cols,
+      .two {
+        gap: 12px;
+      }
+      .metric strong {
+        font-size: 30px;
+        letter-spacing: -0.9px;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric small {
+        font-size: 12px;
+      }
+      .connection-strip {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px 15px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+      }
+      .connection-icon .logo {
+        display: block;
+        width: 34px;
+        height: 34px;
+      }
+      .connection-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .connection-text strong {
+        display: block;
+        font-size: 14px;
+      }
+      .connection-text small {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+      }
+      .connection-strip .plain {
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .connection-strip .plain span {
+        font-size: 19px;
+        vertical-align: -1px;
+        margin-left: 4px;
+      }
+      .heatmap.compact {
+        --cell: 19px;
+        --gap: 5px;
+      }
+      .heatmap:not(.compact) {
+        --cell: 12px;
+        --gap: 3px;
+      }
+      .heat-summary {
+        gap: 28px;
+      }
+      .heat-summary strong {
+        font-size: 20px;
+        font-variant-numeric: tabular-nums;
+      }
+      .heat-summary small {
+        font-size: 11px;
+      }
+      .heat-cell,
+      .heat-key {
+        border: 0;
+        border-radius: 3px;
+        box-shadow: none;
+      }
+      .heatmap {
+        --level0: #30353e;
+      }
+      .light .heatmap {
+        --level0: #e1e5e5;
+      }
+      .heat-scroll {
+        margin-top: 6px;
+      }
+      .heat-detail {
+        min-height: 54px;
+      }
+      .table th {
+        text-transform: none;
+        font-size: 12px;
+        letter-spacing: 0;
+      }
+      .table td,
+      .table th {
+        padding: 13px 10px;
+      }
+      .option {
+        padding: 13px 0;
+      }
+      .field {
+        background: var(--canvas);
+        border-radius: 7px;
+      }
+      .toggle {
+        background: var(--control);
+        border: 1px solid var(--line);
+        width: 36px;
+        height: 22px;
+      }
+      .toggle:before {
+        box-shadow: 0 1px 3px #0003;
+        top: 2px;
+        left: 2px;
+      }
+      .toggle:checked {
+        background: #318b65;
+      }
+      .toggle:checked:before {
+        left: 17px;
+      }
+      .popup {
+        border-radius: 14px;
+        box-shadow: 0 16px 44px #0003;
+        padding: 18px;
+        max-width: 356px;
+      }
+      .popup .brand .logo {
+        width: 34px;
+        height: 34px;
+      }
+      .popup .card.metric {
+        box-shadow: none;
+        background: var(--raised);
+        border: 0;
+      }
+      .popup .brand strong {
+        font-size: 17px;
+      }
+      .center {
+        box-shadow: 0 8px 30px #0001;
+        border-radius: 18px;
+      }
+      .center .art svg {
+        transform: rotateX(5deg) rotateY(-8deg);
+      }
+      .center .art {
+        min-height: 140px;
+      }
+      .center .art svg {
+        max-width: 205px;
+      }
+      .notice {
+        background: var(--raised);
+        border: 0;
+      }
+      .foot {
+        font-size: 11px;
+        padding-bottom: 18px;
+      }
+      .reduce-motion *,
+      .reduce-motion *:before,
+      .reduce-motion *:after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      @media (max-width: 900px) {
+        body {
+          padding: 12px 10px 0;
+        }
+        .window {
+          margin: 0 auto 12px;
+        }
+        .main {
+          padding: 23px 18px;
+        }
+        .shell {
+          grid-template-columns: 185px minmax(0, 1fr);
+        }
+        .heatmap.compact {
+          --cell: 16px;
+          --gap: 4px;
+        }
+      }
+      @media (max-width: 800px) {
+        .shell {
+          display: block;
+          min-height: 0;
+        }
+        .side {
+          padding: 8px 12px;
+        }
+        .side nav {
+          gap: 5px;
+        }
+        .nav {
+          padding: 7px 10px;
+        }
+        .titlebar {
+          height: 50px;
+          padding: 0 10px;
+        }
+        .toolbar-title {
+          display: none;
+        }
+        .titlebar {
+          grid-template-columns: 1fr 1fr;
+        }
+        .preview-label {
+          font-size: 10px;
+        }
+        .main {
+          padding: 20px 14px;
+        }
+        .heading h1 {
+          font-size: 25px;
+        }
+        .heatmap.compact {
+          --cell: 15px;
+          --gap: 4px;
+        }
+        .card {
+          padding: 14px;
+        }
+        .metric strong {
+          font-size: 24px;
+        }
+        .center .art {
+          display: grid;
+        }
+        .center {
+          margin: 12px auto;
+        }
+        .connection-strip {
+          padding: 10px;
+        }
+        .connection-strip .plain {
+          padding: 5px;
+        }
+        .cols {
+          gap: 8px;
+        }
+      }
+      @media (max-width: 420px) {
+        .toolbar-separator,
+        .toolbar-left strong {
+          display: none;
+        }
+        .toolbar-right {
+          gap: 7px;
+        }
+        .connection-strip .plain {
+          font-size: 11px;
+        }
+        .metric small {
+          font-size: 11px;
+        }
+        .metric strong {
+          font-size: 22px;
+        }
+        .heat-summary {
+          gap: 12px;
+        }
+        .heat-summary strong {
+          font-size: 17px;
+        }
+        .popup .brand .logo {
+          width: 30px;
+          height: 30px;
+        }
+        .popup .brand {
+          gap: 6px;
+        }
+        .popup .brand .row {
+          gap: 4px;
+        }
+        .popup .brand .plain {
+          padding: 6px;
+        }
+        .center {
+          padding: 22px !important;
+        }
+      }
+
+      @media (min-width: 1050px) {
+        #overviewHeat {
+          display: grid;
+          grid-template-columns: minmax(340px, 1.05fr) minmax(0, 1fr);
+          column-gap: 24px;
+          align-items: start;
+        }
+        #overviewHeat .heading-small,
+        #overviewHeat .heat-summary,
+        #overviewHeat > small {
+          grid-column: 1/-1;
+        }
+        #overviewHeat .heat-summary {
+          margin-bottom: 12px;
+        }
+        #overviewHeat .heat-scroll {
+          grid-column: 1;
+          grid-row: 3;
+          margin: 0;
+        }
+        #overviewHeat .heat-legend {
+          grid-column: 1;
+          grid-row: 4;
+          justify-content: flex-start;
+          padding-left: 40px;
+          margin: 3px 0 9px;
+        }
+        #overviewHeat .heat-detail {
+          grid-column: 2;
+          grid-row: 3/5;
+          border-top: 0;
+          border-left: 1px solid var(--line);
+          padding: 12px 0 12px 20px;
+          margin: 0;
+          align-self: stretch;
+        }
+        #overviewHeat .heat-detail > .row {
+          gap: 10px;
+        }
+        #overviewHeat > small {
+          margin-top: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="logo" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="23" fill="#0c1524" />
+          <rect x="1" y="1" width="98" height="98" rx="22" fill="none" stroke="#35445b" />
+          <path
+            d="M35 22 13 50 35 78"
+            stroke="#f5c363"
+            stroke-width="6"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M47 24V78M47 62Q78 62 78 29"
+            stroke="#f7f8fa"
+            stroke-width="4.5"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <g fill="#0c1524" stroke-width="3.5">
+            <circle cx="47" cy="22" r="6.5" stroke="#f7f8fa" />
+            <circle cx="47" cy="79" r="6.5" stroke="#f7f8fa" />
+            <circle cx="78" cy="29" r="6.5" stroke="#f5c363" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="window">
+      <div class="titlebar">
+        <div class="toolbar-left">
+          <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="toolbar-separator"></span><strong>LeetoGit</strong>
+        </div>
+        <div class="toolbar-title" id="toolbarTitle">Overview</div>
+        <div class="toolbar-right">
+          <span class="preview-label">Preview · sample data</span
+          ><button
+            id="theme"
+            class="theme-icon"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+            title="Switch to light mode"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <g class="sun">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                />
+              </g>
+              <path class="moon" d="M20.5 14.4A9 9 0 0 1 9.6 3.5 9 9 0 1 0 20.5 14.4Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="shell">
+        <aside class="side">
+          <div class="brand">
+            <svg class="logo"><use href="#logo" /></svg>
+            <div><strong>LeetoGit</strong><br /><small>Solve. Sync. Grow.</small></div>
+          </div>
+          <nav aria-label="Preview screens">
+            <div class="navlabel eyebrow">Workspace</div>
+            <button class="nav" data-page="overview" aria-current="page">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M3 9h18M10 9v12" /></svg
+              ></span>
+              Overview</button
+            ><button class="nav" data-page="activity">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12h4l3-6 4 12 3-6h4" /></svg
+              ></span>
+              Sync activity</button
+            ><button class="nav" data-page="analytics">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 19V5M4 19h16M9 15v-4m5 4V7m5 8V4" /></svg
+              ></span>
+              Analytics</button
+            ><button class="nav" data-page="repos">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+                  />
+                  <path d="M8 12h8m-8 4h5" /></svg
+              ></span>
+              Repositories</button
+            ><button class="nav" data-page="settings">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"
+                  />
+                  <circle cx="12" cy="12" r="7" /></svg
+              ></span>
+              Settings
+            </button>
+            <div class="navlabel eyebrow">Extension screens</div>
+            <button class="nav" data-page="popup">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="3" width="14" height="18" rx="3" />
+                  <path d="M5 8h14m-10 5h6m-6 4h4" /></svg
+              ></span>
+              Chrome popup</button
+            ><button class="nav" data-page="welcome">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3Z" /></svg
+              ></span>
+              Welcome</button
+            ><button class="nav" data-page="auth">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="11" rx="3" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" /></svg
+              ></span>
+              GitHub sign-in</button
+            ><button class="nav" data-page="integration">
+              <span class="ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" /></svg
+              ></span>
+              LeetCode overlay
+            </button>
+          </nav>
+          <div class="sidefoot">
+            <span class="status green"><i class="dot"></i> Preview mode</span><br /><small
+              >Open-source developer tools</small
+            >
+          </div>
+        </aside>
+        <main class="main">
+          <section class="page active" id="overview">
+            <div class="heading">
+              <div>
+                <div class="eyebrow"></div>
+                <h1>Overview</h1>
+                <p class="muted">Your solutions and daily coding activity.</p>
+              </div>
+              <button data-go="repos">Manage repository</button>
+            </div>
+            <div class="stack">
+              <div class="connection-strip">
+                <div class="connection-icon">
+                  <svg class="logo"><use href="#logo" /></svg>
+                </div>
+                <div class="connection-text">
+                  <strong>LeetoGit-Test</strong
+                  ><small><span class="dot"></span> GitHub connected · Automatic sync</small>
+                </div>
+                <button class="plain" data-go="activity">
+                  Sync activity <span aria-hidden="true">›</span>
+                </button>
+              </div>
+              <div class="cols">
+                <div class="card metric">
+                  <small>Problems solved</small><strong data-metric="total">1</strong
+                  ><small class="green"><span data-metric="synced">1</span> solution synced</small>
+                </div>
+                <div class="card metric">
+                  <small>Repository</small><strong style="font-size: 24px">1</strong
+                  ><small>LeetoGit-Test</small>
+                </div>
+                <div class="card metric">
+                  <small>Last result</small><strong>2 <small>ms</small></strong
+                  ><small>Two Sum · Java</small>
+                </div>
+              </div>
+              <div id="overviewHeat" class="card heatmap compact"></div>
+              <div class="two">
+                <div class="card">
+                  <div class="row between">
+                    <h3>Recent activity</h3>
+                    <button class="plain" data-go="activity">View all →</button>
+                  </div>
+                  <div class="line"></div>
+                  <div class="row between">
+                    <div>
+                      <strong>0001 · Two Sum</strong><br /><small
+                        >Java · 66/66 tests · 46.38 MB</small
+                      >
+                    </div>
+                    <span class="status green"><i class="dot"></i> Synced</span>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>Difficulty breakdown</h3>
+                  <div class="line"></div>
+                  <div class="row between"><small>Easy</small><strong>1</strong></div>
+                  <div class="bar" style="margin: 8px 0 12px"><i style="width: 100%"></i></div>
+                  <div class="row between"><small>Medium</small><strong>0</strong></div>
+                  <div class="row between"><small>Hard</small><strong>0</strong></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="page" id="activity">
+            <div class="heading">
+              <div>
+                <div class="eyebrow"></div>
+                <h1>Sync activity</h1>
+                <p class="muted">See what happened to each submission.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="row between">
+                <h3>Submission history</h3>
+                <select class="field" style="width: auto" id="filter" aria-label="Filter by status">
+                  <option>All statuses</option>
+                  <option>Synced</option>
+                  <option>Failed</option>
+                </select>
+              </div>
+              <div class="tablewrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Problem</th>
+                      <th>Language</th>
+                      <th>Runtime</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr id="activityrow">
+                      <td><strong>0001. Two Sum</strong><br /><small>Dec 10, 2026</small></td>
+                      <td>Java</td>
+                      <td>2 ms</td>
+                      <td class="green">✓ Synced</td>
+                    </tr>
+                    <tr id="emptyrow" hidden>
+                      <td colspan="4">No failed syncs in this example.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="page" id="analytics">
+            <div class="heading">
+              <div>
+                <div class="eyebrow"></div>
+                <h1>Analytics</h1>
+                <p class="muted">Understand your coding activity over time.</p>
+              </div>
+            </div>
+            <div class="cols">
+              <div class="card metric"><small>Easy</small><strong class="green">1</strong></div>
+              <div class="card metric"><small>Medium</small><strong class="gold">0</strong></div>
+              <div class="card metric"><small>Hard</small><strong class="red">0</strong></div>
+            </div>
+            <div id="analyticsHeat" class="card heatmap" style="margin-top: 16px"></div>
+            <div class="two" style="margin-top: 16px">
+              <div class="card">
+                <h3>Synced solutions · example week</h3>
+                <div class="chart" aria-label="One solution synced on Thursday">
+                  <div><i style="height: 0"></i><small>Mon</small></div>
+                  <div><i style="height: 0"></i><small>Tue</small></div>
+                  <div><i style="height: 0"></i><small>Wed</small></div>
+                  <div><i style="height: 70%"></i><small>Thu</small></div>
+                  <div><i style="height: 0"></i><small>Fri</small></div>
+                  <div><i style="height: 0"></i><small>Sat</small></div>
+                  <div><i style="height: 0"></i><small>Sun</small></div>
+                </div>
+              </div>
+              <div class="card">
+                <h3>Language breakdown</h3>
+                <div class="line"></div>
+                <div class="row between"><span>Java</span><strong>100%</strong></div>
+                <div class="bar" style="margin: 12px 0">
+                  <i style="width: 100%; background: var(--gold)"></i>
+                </div>
+                <small>Based on the single verified sample submission.</small>
+              </div>
+            </div>
+          </section>
+          <section class="page" id="repos">
+            <div class="heading">
+              <div>
+                <div class="eyebrow">Workspace / Repositories</div>
+                <h1>Repository settings</h1>
+                <p class="muted">Choose where your solutions live.</p>
+              </div>
+              <button data-go="auth">Reconnect GitHub</button>
+            </div>
+            <div class="card stack">
+              <div class="row between">
+                <div>
+                  <h2>LeetoGit-Test</h2>
+                  <small>sugasrijayaram-st / main</small>
+                </div>
+                <span class="status green"><i class="dot"></i> Connected</span>
+              </div>
+              <div class="line"></div>
+              <div class="row between">
+                <div>
+                  <h3>Repository access</h3>
+                  <small>Contents: read & write · Metadata: read</small>
+                </div>
+                <a
+                  href="https://github.com/sugasrijayaram-st/LeetoGit-Test"
+                  target="_blank"
+                  rel="noopener"
+                  >Open GitHub ↗</a
+                >
+              </div>
+              <div>
+                <label class="fieldlabel" for="repochoice">Destination repository (example)</label
+                ><select class="field" id="repochoice">
+                  <option>LeetoGit-Test</option>
+                </select>
+              </div>
+              <div class="notice">
+                Only repositories granted to LeetoGit Sync should appear here. Actual repository
+                selection requires implementation.
+              </div>
+            </div>
+          </section>
+          <section class="page" id="settings">
+            <div class="heading">
+              <div>
+                <div class="eyebrow"></div>
+                <h1>Settings</h1>
+                <p class="muted">Make LeetoGit work the way you do.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Appearance</h3>
+              <div class="option row between">
+                <div>
+                  <strong>Theme</strong><br /><small>Match your preferred workspace.</small>
+                </div>
+                <button
+                  id="themeSelect"
+                  class="theme-icon"
+                  type="button"
+                  aria-label="Switch to light mode"
+                  aria-pressed="false"
+                  title="Switch to light mode"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <g class="sun">
+                      <circle cx="12" cy="12" r="4" />
+                      <path
+                        d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                      />
+                    </g>
+                    <path class="moon" d="M20.5 14.4A9 9 0 0 1 9.6 3.5 9 9 0 1 0 20.5 14.4Z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="option row between">
+                <div>
+                  <strong>Reduce motion</strong><br /><small
+                    >Keep decorative transitions minimal.</small
+                  >
+                </div>
+                <input
+                  class="toggle"
+                  type="checkbox"
+                  checked
+                  aria-label="Reduce motion demo preference"
+                />
+              </div>
+              <h3 style="margin-top: 20px">Synchronization</h3>
+              <div class="option row between">
+                <div>
+                  <strong>Automatic sync</strong><br /><small>Upload accepted submissions.</small>
+                </div>
+                <input
+                  class="toggle"
+                  type="checkbox"
+                  checked
+                  aria-label="Automatic sync demo preference"
+                />
+              </div>
+              <div class="option row between">
+                <div>
+                  <strong>Sync notifications</strong><br /><small
+                    >Show a confirmation after an upload.</small
+                  >
+                </div>
+                <input
+                  class="toggle"
+                  type="checkbox"
+                  checked
+                  aria-label="Sync notifications demo preference"
+                />
+              </div>
+              <label class="fieldlabel" for="commit">Commit message template</label
+              ><input
+                class="field mono"
+                id="commit"
+                value="{problemName} · {language} — LeetoGit"
+              />
+              <div class="notice" style="margin-top: 15px">
+                Preferences are illustrative and do not change the installed extension.
+              </div>
+            </div>
+          </section>
+          <section class="page" id="popup">
+            <div class="heading">
+              <div>
+                <div class="eyebrow">Extension / Popup</div>
+                <h1>Extension popup</h1>
+                <p class="muted">A compact browser utility, not a miniature website.</p>
+              </div>
+            </div>
+            <div class="popup stack">
+              <div class="brand">
+                <svg class="logo"><use href="#logo" /></svg>
+                <div><strong>LeetoGit</strong><br /><small>Solve. Sync. Grow.</small></div>
+                <div style="margin-left: auto" class="row">
+                  <button
+                    id="popupTheme"
+                    class="theme-icon"
+                    type="button"
+                    aria-label="Switch to light mode"
+                    aria-pressed="false"
+                    title="Switch to light mode"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <g class="sun">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                          d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                        />
+                      </g>
+                      <path class="moon" d="M20.5 14.4A9 9 0 0 1 9.6 3.5 9 9 0 1 0 20.5 14.4Z" />
+                    </svg></button
+                  ><button class="plain" data-go="settings" aria-label="Settings">⚙</button>
+                </div>
+              </div>
+              <div class="row between">
+                <span class="status green"><i class="dot"></i> Connected</span><small>GitHub</small>
+              </div>
+              <div class="card inset">
+                <small>Sync destination</small>
+                <div class="row between">
+                  <strong>LeetoGit-Test</strong
+                  ><a
+                    href="https://github.com/sugasrijayaram-st/LeetoGit-Test"
+                    target="_blank"
+                    rel="noopener"
+                    >↗</a
+                  >
+                </div>
+              </div>
+              <div class="row between popup-total">
+                <strong><span data-metric="total">1</span> problem solved</strong
+                ><small><span data-metric="streak">1</span> day streak</small>
+              </div>
+              <div class="cols">
+                <div class="card metric"><small>Easy</small><strong class="green">1</strong></div>
+                <div class="card metric"><small>Medium</small><strong class="gold">0</strong></div>
+                <div class="card metric"><small>Hard</small><strong class="red">0</strong></div>
+              </div>
+              <div>
+                <small>Latest sync</small>
+                <div class="row between">
+                  <strong>Two Sum</strong><span class="green">✓ Synced</span>
+                </div>
+                <small>Java · 2 ms</small>
+              </div>
+              <button class="primary" data-go="overview">Open workspace →</button>
+            </div>
+          </section>
+          <section class="page" id="welcome">
+            <div class="heading">
+              <div>
+                <div class="eyebrow">Extension / Onboarding</div>
+                <h1>Welcome screen</h1>
+                <p class="muted">A straightforward three-step setup.</p>
+              </div>
+            </div>
+            <div class="center card" style="max-width: 540px; padding: 32px">
+              <div class="art">
+                <svg viewBox="0 0 260 175">
+                  <rect
+                    x="77"
+                    y="40"
+                    width="110"
+                    height="110"
+                    rx="26"
+                    fill="#080e18"
+                    stroke="#47566b"
+                  />
+                  <rect
+                    x="70"
+                    y="28"
+                    width="110"
+                    height="110"
+                    rx="26"
+                    fill="#202e42"
+                    stroke="#65738a"
+                  />
+                  <use href="#logo" x="75" y="33" width="100" height="100" />
+                  <path d="M20 90H60M191 90h44" stroke="#f5c363" stroke-dasharray="3 5" />
+                  <circle cx="20" cy="90" r="6" fill="#f5c363" />
+                  <circle cx="235" cy="90" r="6" fill="#36c99b" />
+                </svg>
+              </div>
+              <h1>Solve. Sync. Grow.</h1>
+              <p class="muted">Build a record of your coding journey without leaving your flow.</p>
+              <div class="stack" style="text-align: left; margin: 20px 0">
+                <div>01 &nbsp; Connect your GitHub account</div>
+                <div>02 &nbsp; Choose a repository</div>
+                <div>03 &nbsp; Submit an accepted solution</div>
+              </div>
+              <button class="primary" data-go="auth">Get started →</button>
+            </div>
+          </section>
+          <section class="page" id="auth">
+            <div class="heading">
+              <div>
+                <div class="eyebrow">Extension / Authentication</div>
+                <h1>Secure connection</h1>
+                <p class="muted">Device authorization, without unnecessary complexity.</p>
+              </div>
+            </div>
+            <div class="center card" style="padding: 30px">
+              <svg class="logo"><use href="#logo" /></svg>
+              <h2 style="margin-top: 12px">Connect to GitHub</h2>
+              <p class="muted">Authorize LeetoGit Sync to access your selected repository.</p>
+              <div id="authstart">
+                <button class="primary" id="connect">Connect GitHub →</button
+                ><small style="display: block; margin-top: 12px"
+                  >Preview only — no authorization request is made.</small
+                >
+              </div>
+              <div id="authdemo" hidden>
+                <div class="code mono">DEMO-CODE</div>
+                <p class="muted">Enter your temporary code on GitHub. Keep this tab open.</p>
+                <button class="primary" id="simulate">Simulate successful connection</button>
+              </div>
+              <div id="authdone" hidden>
+                <p class="green">✓ Connected successfully (demo)</p>
+                <button class="primary" data-go="repos">Continue to repository →</button>
+              </div>
+            </div>
+          </section>
+          <section class="page" id="integration">
+            <div class="heading">
+              <div>
+                <div class="eyebrow">Extension / LeetCode overlay</div>
+                <h1>LeetCode integration</h1>
+                <p class="muted">A quiet status indicator inside the coding interface.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="row between">
+                <div><strong>1. Two Sum</strong><br /><small>Java · editor concept</small></div>
+                <span class="badge">✓ Synced to GitHub</span>
+              </div>
+              <div class="line"></div>
+              <div class="editor">
+                <span style="color: #f5c363">class</span> Solution {<br />&nbsp;&nbsp;<span
+                  style="color: #91b4ed"
+                  >public int[]</span
+                >
+                twoSum(int[] nums, int target) {<br />&nbsp;&nbsp;&nbsp;&nbsp;// Your solution
+                here<br />&nbsp;&nbsp;}<br />}
+              </div>
+              <div class="row between" style="margin-top: 16px">
+                <small class="green">Accepted · 66/66 tests</small
+                ><a
+                  href="https://github.com/sugasrijayaram-st/LeetoGit-Test/blob/main/0001-two-sum/0001-two-sum.java"
+                  target="_blank"
+                  rel="noopener"
+                  >View synced solution ↗</a
+                >
+              </div>
+            </div>
+            <div class="card" style="margin-top: 16px">
+              <h3>Other sync states</h3>
+              <div class="option"><span class="gold">◌ Syncing solution…</span></div>
+              <div class="option">
+                <span class="red">! Sync failed</span><br /><small
+                  >Connection expired. Reconnect GitHub to retry.</small
+                >
+              </div>
+              <button data-go="auth" style="margin-top: 12px">Reconnect</button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <footer class="foot">
+      LeetoGit design prototype · Not an installed extension · Sample data and local-only
+      interactions
+    </footer>
+    <script>
+      const pages = [...document.querySelectorAll('.page')],
+        nav = [...document.querySelectorAll('[data-page]')];
+      function go(id) {
+        if (!pages.some(p => p.id === id)) return;
+        document.getElementById('toolbarTitle').textContent =
+          nav.find(b => b.dataset.page === id)?.textContent.trim() || 'LeetoGit';
+        pages.forEach(p => p.classList.toggle('active', p.id === id));
+        nav.forEach(b => {
+          if (b.dataset.page === id) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
+      }
+      nav.forEach(b => (b.onclick = () => go(b.dataset.page)));
+      document.querySelectorAll('[data-go]').forEach(b => (b.onclick = () => go(b.dataset.go)));
+      const themeButtons = [...document.querySelectorAll('.theme-icon')];
+      function setTheme(t) {
+        const light = t === 'light';
+        document.body.classList.toggle('light', light);
+        themeButtons.forEach(b => {
+          const label = light ? 'Switch to dark mode' : 'Switch to light mode';
+          b.setAttribute('aria-pressed', String(light));
+          b.setAttribute('aria-label', label);
+          b.title = label;
+        });
+        try {
+          localStorage.setItem('leetogit-preview-theme', t);
+        } catch {}
+      }
+      themeButtons.forEach(
+        b =>
+          (b.onclick = () =>
+            setTheme(document.body.classList.contains('light') ? 'dark' : 'light')),
+      );
+      try {
+        setTheme(localStorage.getItem('leetogit-preview-theme') === 'light' ? 'light' : 'dark');
+      } catch {
+        setTheme('dark');
+      }
+      document.getElementById('filter').onchange = e => {
+        const failed = e.target.value === 'Failed';
+        document.getElementById('activityrow').hidden = failed;
+        document.getElementById('emptyrow').hidden = !failed;
+      };
+      document.getElementById('connect').onclick = () => {
+        document.getElementById('authstart').hidden = true;
+        document.getElementById('authdemo').hidden = false;
+      };
+      document.getElementById('simulate').onclick = () => {
+        document.getElementById('authdemo').hidden = true;
+        document.getElementById('authdone').hidden = false;
+      };
+
+      // The existing verified Two Sum example; no live account access or historical import.
+      const demoDate = '2026-12-10';
+      const submissions = [
+        {
+          id: 'demo-two-sum',
+          problemId: '0001',
+          title: 'Two Sum',
+          date: demoDate,
+          difficulty: 'Easy',
+          language: 'Java',
+          accepted: true,
+          synced: true,
+          url: 'https://github.com/sugasrijayaram-st/LeetoGit-Test/blob/main/0001-two-sum/0001-two-sum.java',
+        },
+      ];
+      const dateKey = d => d.toISOString().slice(0, 10),
+        parseDate = k => new Date(k + 'T00:00:00Z'),
+        addDays = (d, n) => new Date(d.getTime() + n * 86400000),
+        formatDate = d =>
+          new Intl.DateTimeFormat('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            timeZone: 'UTC',
+          }).format(d);
+      const accepted = submissions.filter(s => s.accepted),
+        byDay = new Map();
+      for (const s of accepted) {
+        if (!byDay.has(s.date)) byDay.set(s.date, new Map());
+        byDay.get(s.date).set(s.problemId, s);
+      }
+      const total = new Set(accepted.map(s => s.problemId)).size,
+        synced = new Set(accepted.filter(s => s.synced).map(s => s.problemId)).size;
+      let current = 0,
+        longest = 0,
+        run = 0,
+        previous = null;
+      for (const key of [...byDay.keys()].sort()) {
+        const d = parseDate(key);
+        run = previous && d - previous === 86400000 ? run + 1 : 1;
+        longest = Math.max(longest, run);
+        previous = d;
+      }
+      let cursor = parseDate(demoDate);
+      if (!byDay.has(dateKey(cursor))) cursor = addDays(cursor, -1);
+      while (byDay.has(dateKey(cursor))) {
+        current++;
+        cursor = addDays(cursor, -1);
+      }
+      for (const [key, value] of Object.entries({ total, synced, streak: current }))
+        document
+          .querySelectorAll('[data-metric="' + key + '"]')
+          .forEach(e => (e.textContent = value));
+      const level = n => (n === 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 5 ? 3 : 4);
+      function makeHeatmap(id, weeks) {
+        const root = document.getElementById(id),
+          today = parseDate(demoDate),
+          start = addDays(today, -((today.getUTCDay() + 6) % 7) - 7 * (weeks - 1));
+        const rangeCount = [...byDay.entries()]
+          .filter(([k]) => k >= dateKey(start) && k <= demoDate)
+          .reduce((sum, [, m]) => sum + m.size, 0);
+        root.innerHTML = `<div class="row between heading-small"><div><h3>Daily contributions</h3><small>Unique accepted problems per day</small></div><small>${weeks === 12 ? 'Last 12 weeks' : 'Last 52 weeks'} · example</small></div><div class="heat-summary"><div><strong>${rangeCount}</strong><small>Daily solves in range</small></div><div><strong>${current} day${current === 1 ? '' : 's'}</strong><small>Current streak</small></div><div><strong>${longest} day${longest === 1 ? '' : 's'}</strong><small>Longest streak</small></div></div><div class="heat-scroll"><div class="heat-layout"><div class="heat-weekdays"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="heat-main"><div class="heat-months" aria-hidden="true"></div><div class="heat-cells" role="group" aria-label="Choose an activity date"></div></div></div></div><div class="row heat-legend"><small>Less</small>${[0, 1, 2, 3, 4].map(n => `<span class="heat-key" data-level="${n}" title="${['0', '1', '2–3', '4–5', '6+'][n]} solves"></span>`).join('')}<small>More</small></div><div class="heat-detail" aria-live="polite"></div><small class="muted">Recorded demo activity only; older activity is not imported.</small>`;
+        const months = root.querySelector('.heat-months'),
+          cells = root.querySelector('.heat-cells'),
+          details = root.querySelector('.heat-detail');
+        let selected = null;
+        let lastMonth = -1;
+        function select(d, b) {
+          if (selected) selected.setAttribute('aria-pressed', 'false');
+          selected = b;
+          b.setAttribute('aria-pressed', 'true');
+          const items = [...(byDay.get(dateKey(d)) || new Map()).values()];
+          details.replaceChildren();
+          const heading = document.createElement('div');
+          heading.className = 'row between';
+          const day = document.createElement('strong');
+          day.textContent = formatDate(d);
+          const count = document.createElement('small');
+          count.className = items.length ? 'green' : 'muted';
+          count.textContent =
+            items.length + ' problem' + (items.length === 1 ? '' : 's') + ' solved';
+          heading.append(day, count);
+          details.append(heading);
+          if (!items.length) {
+            const p = document.createElement('p');
+            p.className = 'muted';
+            p.textContent = 'No tracked solves in this example.';
+            details.append(p);
+          }
+          for (const item of items) {
+            const row = document.createElement('div');
+            row.className = 'row between';
+            row.style.marginTop = '8px';
+            const desc = document.createElement('span');
+            desc.textContent =
+              item.problemId + ' · ' + item.title + ' · ' + item.difficulty + ' · ' + item.language;
+            const link = document.createElement('a');
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = item.synced ? 'Synced ↗' : 'View solution ↗';
+            row.append(desc, link);
+            details.append(row);
+          }
+        }
+        for (let w = 0; w < weeks; w++) {
+          const monday = addDays(start, w * 7),
+            month = monday.getUTCMonth();
+          const label = document.createElement('span');
+          if (month !== lastMonth) {
+            label.textContent = new Intl.DateTimeFormat('en-US', {
+              month: 'short',
+              timeZone: 'UTC',
+            }).format(monday);
+            lastMonth = month;
+          }
+          months.append(label);
+        }
+        for (let i = 0; i < weeks * 7; i++) {
+          const d = addDays(start, i),
+            key = dateKey(d),
+            n = byDay.get(key)?.size || 0,
+            b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'heat-cell';
+          b.dataset.level = level(n);
+          b.dataset.date = key;
+          b.setAttribute('aria-pressed', 'false');
+          b.setAttribute('aria-label', formatDate(d) + ': ' + n + ' problems solved');
+          b.title = b.getAttribute('aria-label');
+          if (key > demoDate) {
+            b.classList.add('future');
+            b.disabled = true;
+            b.tabIndex = -1;
+          } else {
+            b.onclick = () => select(d, b);
+          }
+          cells.append(b);
+          if (key === demoDate) select(d, b);
+        }
+      }
+      makeHeatmap('overviewHeat', 12);
+      makeHeatmap('analyticsHeat', 52);
+      const motion = document.querySelector('[aria-label="Reduce motion demo preference"]');
+      function updateMotion() {
+        document.body.classList.toggle('reduce-motion', motion.checked);
+      }
+      motion.addEventListener('change', updateMotion);
+      updateMotion();
+    </script>
+  </body>
+</html>
