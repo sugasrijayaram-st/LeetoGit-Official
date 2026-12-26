@@ -7,6 +7,7 @@
 > - Side-by-side preview: **Ctrl + K**, then **V**.
 > - GitHub: Open this file directly for formatted documentation and diagrams.
 
+
 # LeetoGit
 
 <img src="assets/brand/logo.svg" alt="LeetoGit logo" width="88" />
